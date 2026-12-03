@@ -1193,10 +1193,15 @@ function pasangLive() {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus(); }
     if (e.key === 'Escape') { menuLive(false); $('#live-btn').focus(); }
   });
-  addEventListener('keydown', e => {                    // ⌘R / Ctrl+R / F5 = segarkan; dengan Shift = muat ulang halaman
+  addEventListener('keydown', e => {                    // ⌘R / Ctrl+R / F5 = segarkan; dengan Shift = muat ulang paksa oleh browser
     if (!(((e.metaKey || e.ctrlKey) && (e.key === 'r' || e.key === 'R')) || e.key === 'F5')) return;
+    if (e.shiftKey) {                                   // ⌘⇧R / Ctrl+Shift+R / Shift+F5: browser yang memuat ulang (lewati cache) — jangan dicegah
+      ST.set('xauusd.sym', S.sym); ST.set('xauusd.mode', S.mode);
+      try { MESIN.w && MESIN.w.postMessage({ id: 0, path: 'simpan' }); } catch (x) {}
+      return;
+    }
     e.preventDefault();
-    if (e.shiftKey) muatUlang(); else segarkan();
+    segarkan();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { S.tHilang = Date.now(); try { MESIN.w && MESIN.w.postMessage({ id: 0, path: 'simpan' }); } catch (e) {} return; }
